@@ -12,10 +12,12 @@ classes = ('background', 'farmland', 'city', 'village', 'water', 'forest',
 
 # ================= 2. 训练超参 =================
 # 4461 张训练图，batch 8 -> 约 558 iter/epoch
-# 80000 iter 约等于 143 epoch，与 Cityscapes/ADE20k 官方配方的训练轮数相当
+# 24000 iter 约等于 43 epoch。
+# 依据：80k 实验中 mIoU 在 16k 后进入平台期（best 47.60 @16k，80k 为 46.55），
+# 因此统一缩短到 24k，节省训练成本；所有对比模型必须使用完全相同的 schedule。
 batch_size = 8
-max_iters = 80000
-val_interval = 8000
+max_iters = 24000
+val_interval = 4000
 
 # ================= 3. 数据管线 =================
 train_pipeline = [
@@ -161,4 +163,4 @@ default_hooks = dict(
     visualization=dict(type='SegVisualizationHook'))
 
 randomness = dict(seed=42, deterministic=False)
-work_dir = './work_dirs/pspnet_r50_optical'
+work_dir = './work_dirs/pspnet_r50_optical_24k'
