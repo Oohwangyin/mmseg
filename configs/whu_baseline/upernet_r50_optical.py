@@ -68,7 +68,19 @@ val_dataloader = dict(
         metainfo=dict(classes=classes),
         pipeline=val_pipeline))
 
-test_dataloader = val_dataloader
+test_dataloader = dict(
+    batch_size=1,
+    num_workers=4,
+    persistent_workers=True,
+    sampler=dict(type='DefaultSampler', shuffle=False),
+    dataset=dict(
+        type=dataset_type,
+        data_root=data_root,
+        data_prefix=dict(img_path='optical/test', seg_map_path='lbl/test'),
+        img_suffix='.tif',
+        seg_map_suffix='.tif',
+        metainfo=dict(classes=classes),
+        pipeline=val_pipeline))
 
 val_evaluator = dict(type='IoUMetric', iou_metrics=['mIoU', 'mFscore'])
 test_evaluator = val_evaluator
