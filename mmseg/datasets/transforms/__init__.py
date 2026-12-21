@@ -13,7 +13,8 @@ from .transforms import (CLAHE, AdjustGamma, Albu, BioMedical3DPad,
                          RandomMosaic, RandomRotate, RandomRotFlip, Rerange,
                          ResizeShortestEdge, ResizeToMultiple, RGB2Gray,
                          SegRescale)
-from .whu_transforms import RemapLabel, SARTo3Channels
+from .whu_transforms import (ConcatOpticalSAR, LoadOpticalSARFromFile,
+                             RemapLabel, SARTo3Channels)
 # yapf: enable
 __all__ = [
     'LoadAnnotations', 'RandomCrop', 'BioMedical3DRandomCrop', 'SegRescale',
@@ -24,5 +25,6 @@ __all__ = [
     'ResizeShortestEdge', 'BioMedicalGaussianNoise', 'BioMedicalGaussianBlur',
     'BioMedical3DRandomFlip', 'BioMedicalRandomGamma', 'BioMedical3DPad',
     'RandomRotFlip', 'Albu', 'LoadSingleRSImageFromFile', 'ConcatCDInput',
-    'LoadMultipleRSImageFromFile','RemapLabel', 'SARTo3Channels'
+    'LoadMultipleRSImageFromFile', 'RemapLabel', 'SARTo3Channels',
+    'LoadOpticalSARFromFile', 'ConcatOpticalSAR'
 ]
